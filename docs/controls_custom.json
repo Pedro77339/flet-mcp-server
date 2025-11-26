@@ -1,0 +1,50 @@
+{
+  "TreeView": {
+    "name": "TreeView",
+    "description": "Control jerárquico tipo árbol con iconos configurables",
+    "version": "1.0",
+    "code": "from ui.treeview import TreeView, TreeViewItem, PRESET_ICON_CONFIGS\n\n# Crear TreeView\ntreeview = TreeView(\n    page,\n    on_item_click=lambda item: print(f\"Seleccionado: {item.name}\"),\n    icon_configs=PRESET_ICON_CONFIGS[\"domain_element\"]\n)\n\n# Crear items\nroot_item = TreeViewItem(\"Raíz\", data={\"type\": \"domain\"})\nchild_item = TreeViewItem(\"Hijo\", data={\"type\": \"element\"})\nroot_item.add_child(child_item)\n\n# Agregar al TreeView\ntreeview.add_root_item(root_item)\n\n# Obtener widget para mostrar\nwidget = treeview.get_widget()",
+    "notes": "Control propio desarrollado para Flet 0.28.3. Soporta iconos configurables por tipo de elemento",
+    "version_specific": "Diseñado específicamente para Flet 0.28.3. Usa strings para iconos y colores",
+    "presets": {
+      "domain_element": "Para dominios y elementos (account_tree, widgets, memory)",
+      "folder_file": "Para folders y archivos (folder, folder_open, description)",
+      "filesystem": "Sistema completo (drive, folder, file, image, video, audio, code)"
+    },
+    "methods": {
+      "add_root_item": "Agregar item raíz al árbol",
+      "clear": "Limpiar todos los items",
+      "expand_all": "Expandir todos los items",
+      "collapse_all": "Colapsar todos los items",
+      "select_item": "Seleccionar un item específico",
+      "get_widget": "Obtener widget para mostrar en la página",
+      "get_selected_item": "Obtener item actualmente seleccionado",
+      "refresh": "Refrescar la vista del árbol"
+    },
+    "TreeViewItem_methods": {
+      "add_child": "Agregar hijo al item",
+      "toggle": "Alternar estado expandido/colapsado",
+      "expand_all": "Expandir este item y todos sus hijos",
+      "collapse_all": "Colapsar este item y todos sus hijos",
+      "find_by_name": "Buscar item por nombre recursivamente",
+      "find_by_data": "Buscar item por valor en data recursivamente"
+    }
+  },
+  "TreeViewItem": {
+    "name": "TreeViewItem",
+    "description": "Item individual del TreeView",
+    "version": "1.0",
+    "code": "item = TreeViewItem(\n    name=\"Nombre del Item\",\n    data={\"type\": \"domain\", \"custom_key\": \"value\"}\n)\n\n# Agregar hijos\nchild = item.add_child(TreeViewItem(\"Hijo\"))\n\n# Propiedades\nitem.name          # Nombre del item\nitem.level         # Nivel en la jerarquía\nitem.parent        # Item padre\nitem.children      # Lista de hijos\nitem.expanded      # Estado expandido/colapsado\nitem.data          # Diccionario de datos personalizados",
+    "notes": "Cada item puede tener múltiples hijos y datos personalizados",
+    "version_specific": "Usa data['type'] o data['icon_type'] para determinar el icono"
+  },
+  "IconConfig": {
+    "name": "IconConfig",
+    "description": "Configuración de iconos para un tipo de elemento en TreeView",
+    "version": "1.0",
+    "code": "from ui.treeview import IconConfig\n\nconfig = IconConfig(\n    icon_collapsed=\"folder\",      # Icono cuando está colapsado\n    icon_expanded=\"folder_open\",  # Icono cuando está expandido\n    icon_leaf=\"description\",      # Icono cuando no tiene hijos\n    icon_color=\"#2196F3\",         # Color cuando tiene hijos\n    icon_color_leaf=\"#666666\"     # Color cuando no tiene hijos\n)\n\n# Usar en TreeView\nicon_configs = {\n    \"domain\": config\n}\ntreeview = TreeView(page, icon_configs=icon_configs)",
+    "notes": "Permite personalizar iconos y colores por tipo de elemento",
+    "version_specific": "Todos los iconos deben ser strings (no ft.icons.*)"
+  }
+}
+

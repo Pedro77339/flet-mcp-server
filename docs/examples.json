@@ -1,0 +1,27 @@
+{
+  "complete_app": {
+    "name": "Aplicación Completa Básica",
+    "description": "Ejemplo completo de aplicación Flet 0.28.3",
+    "code": "import flet as ft\n\ndef main(page: ft.Page):\n    page.title = \"Mi App\"\n    page.window_width = 800\n    page.window_height = 600\n    page.theme_mode = ft.ThemeMode.LIGHT\n    \n    def button_clicked(e):\n        show_dialog(e)\n    \n    def show_dialog(e):\n        def close_dlg(e):\n            page.close(dialog)\n        \n        dialog = ft.AlertDialog(\n            modal=True,\n            title=ft.Text(\"Confirmación\"),\n            content=ft.Text(\"¿Estás seguro?\"),\n            actions=[\n                ft.TextButton(\"Cancel\", on_click=close_dlg),\n                ft.ElevatedButton(\"OK\", on_click=close_dlg)\n            ]\n        )\n        page.open(dialog)\n    \n    page.add(\n        ft.Column([\n            ft.Text(\"Hola Flet 0.28.3\", size=24),\n            ft.ElevatedButton(\"Mostrar Diálogo\", on_click=button_clicked)\n        ])\n    )\n\nft.app(target=main)",
+    "notes": "Ejemplo básico con diálogo"
+  },
+  "treeview_example": {
+    "name": "Ejemplo TreeView",
+    "description": "Ejemplo completo usando TreeView personalizado",
+    "code": "import flet as ft\nfrom ui.treeview import TreeView, TreeViewItem, PRESET_ICON_CONFIGS\n\ndef main(page: ft.Page):\n    page.title = \"TreeView Example\"\n    page.window_width = 1200\n    page.window_height = 800\n    \n    def on_item_click(item):\n        print(f\"Seleccionado: {item.name}\")\n    \n    treeview = TreeView(\n        page,\n        on_item_click=on_item_click,\n        icon_configs=PRESET_ICON_CONFIGS[\"domain_element\"]\n    )\n    \n    # Crear estructura\n    domain = TreeViewItem(\"CI24\", data={\"type\": \"domain\"})\n    element1 = domain.add_child(TreeViewItem(\"Element-001\", data={\"type\": \"element\"}))\n    element2 = domain.add_child(TreeViewItem(\"Element-002\", data={\"type\": \"element\"}))\n    \n    treeview.add_root_item(domain)\n    \n    page.add(treeview.get_widget())\n\nft.app(target=main)",
+    "notes": "Ejemplo usando TreeView con preset domain_element"
+  },
+  "form_example": {
+    "name": "Ejemplo de Formulario",
+    "description": "Formulario con validación y diálogo",
+    "code": "import flet as ft\n\ndef main(page: ft.Page):\n    page.title = \"Formulario\"\n    \n    name_field = ft.TextField(label=\"Nombre\", width=300)\n    email_field = ft.TextField(label=\"Email\", width=300)\n    \n    def submit_form(e):\n        if not name_field.value:\n            show_error(\"El nombre es requerido\")\n            return\n        \n        if not email_field.value:\n            show_error(\"El email es requerido\")\n            return\n        \n        show_success(f\"Formulario enviado: {name_field.value}\")\n    \n    def show_error(message):\n        snackbar = ft.SnackBar(\n            content=ft.Text(message),\n            bgcolor=\"#F44336\",\n            duration=3000\n        )\n        page.overlay.append(snackbar)\n        snackbar.open = True\n        page.update()\n    \n    def show_success(message):\n        snackbar = ft.SnackBar(\n            content=ft.Text(message),\n            bgcolor=\"#4CAF50\",\n            duration=3000\n        )\n        page.overlay.append(snackbar)\n        snackbar.open = True\n        page.update()\n    \n    page.add(\n        ft.Column([\n            ft.Text(\"Formulario\", size=24),\n            name_field,\n            email_field,\n            ft.ElevatedButton(\"Enviar\", on_click=submit_form)\n        ], spacing=20)\n    )\n\nft.app(target=main)",
+    "notes": "Ejemplo con validación y SnackBar para mensajes"
+  },
+  "tabs_example": {
+    "name": "Ejemplo con Tabs",
+    "description": "Aplicación con pestañas",
+    "code": "import flet as ft\n\ndef main(page: ft.Page):\n    page.title = \"Tabs Example\"\n    \n    def on_tab_change(e):\n        print(f\"Tab seleccionado: {e.control.selected_index}\")\n    \n    tabs = ft.Tabs(\n        selected_index=0,\n        on_change=on_tab_change,\n        tabs=[\n            ft.Tab(text=\"Home\", icon=\"home\"),\n            ft.Tab(text=\"Settings\", icon=\"settings\"),\n            ft.Tab(text=\"About\", icon=\"info\")\n        ]\n    )\n    \n    page.add(tabs)\n\nft.app(target=main)",
+    "notes": "Ejemplo básico de tabs con iconos"
+  }
+}
+

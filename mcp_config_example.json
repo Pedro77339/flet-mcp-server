@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "flet-0.28.3": {
+      "command": "python",
+      "args": ["-m", "mcp_flet_0.28.3.server"],
+      "cwd": "C:/python/remotev2/mcp_flet_0.28.3",
+      "env": {
+        "PYTHONPATH": "C:/python/remotev2"
+      }
+    }
+  }
+}
+

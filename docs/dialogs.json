@@ -1,0 +1,47 @@
+{
+  "overview": {
+    "title": "Diálogos en Flet 0.28.3",
+    "description": "Guía completa de cómo usar AlertDialog en Flet 0.28.3",
+    "version": "0.28.3",
+    "important_note": "En Flet 0.28.3, el método tradicional NO funciona. Debe usarse page.open() y page.close()"
+  },
+  "open_dialog": {
+    "name": "Abrir Diálogo",
+    "description": "Método correcto para abrir un AlertDialog",
+    "correct": "dialog = ft.AlertDialog(\n    modal=True,\n    title=ft.Text(\"Título\"),\n    content=ft.Text(\"Contenido\"),\n    actions=[]\n)\n\n# Agregar botones después\ndef close_handler(e):\n    page.close(dialog)\n\ndialog.actions = [\n    ft.TextButton(\"Cancel\", on_click=close_handler),\n    ft.ElevatedButton(\"OK\", on_click=close_handler)\n]\ndialog.actions_alignment = ft.MainAxisAlignment.END\n\n# Abrir el diálogo\npage.open(dialog)",
+    "incorrect": "dialog = ft.AlertDialog(...)\npage.dialog = dialog\ndialog.open = True\npage.update()",
+    "notes": "El método incorrecto NO muestra el diálogo en Flet 0.28.3"
+  },
+  "close_dialog": {
+    "name": "Cerrar Diálogo",
+    "description": "Método correcto para cerrar un AlertDialog",
+    "correct": "def close_handler(e):\n    page.close(dialog)",
+    "incorrect": "def close_handler(e):\n    dialog.open = False\n    page.update()",
+    "notes": "Usar page.close(dialog) pasando la referencia del diálogo"
+  },
+  "simple_dialog": {
+    "name": "Diálogo Simple",
+    "description": "Ejemplo completo de diálogo simple",
+    "code": "def show_dialog(e):\n    def close_dlg(e):\n        page.close(dialog)\n    \n    dialog = ft.AlertDialog(\n        modal=True,\n        title=ft.Text(\"Confirmación\"),\n        content=ft.Text(\"¿Estás seguro?\"),\n        actions=[\n            ft.TextButton(\"Cancel\", on_click=close_dlg),\n            ft.TextButton(\"OK\", on_click=close_dlg)\n        ],\n        actions_alignment=ft.MainAxisAlignment.END\n    )\n    \n    page.open(dialog)\n\nft.ElevatedButton(\"Mostrar Diálogo\", on_click=show_dialog)",
+    "notes": "Estructura recomendada: crear diálogo, definir handlers, agregar botones, abrir con page.open()"
+  },
+  "form_dialog": {
+    "name": "Diálogo con Formulario",
+    "description": "Ejemplo de diálogo con campos de formulario",
+    "code": "def show_form_dialog(e):\n    first_name = ft.TextField(label=\"Nombre\", width=300)\n    last_name = ft.TextField(label=\"Apellido\", width=300)\n    \n    dialog = ft.AlertDialog(\n        modal=True,\n        title=ft.Text(\"Agregar Cliente\"),\n        content=ft.Container(\n            content=ft.Column(\n                [first_name, last_name],\n                spacing=10,\n                tight=True\n            ),\n            width=400,\n            padding=20\n        ),\n        actions=[]\n    )\n    \n    def save_clicked(e):\n        print(f\"Nombre: {first_name.value}\")\n        page.close(dialog)\n    \n    def cancel_clicked(e):\n        page.close(dialog)\n    \n    dialog.actions = [\n        ft.TextButton(\"Cancel\", on_click=cancel_clicked),\n        ft.ElevatedButton(\"Save\", on_click=save_clicked)\n    ]\n    dialog.actions_alignment = ft.MainAxisAlignment.END\n    \n    page.open(dialog)",
+    "notes": "Crear campos primero, luego crear diálogo, luego definir handlers, luego agregar botones"
+  },
+  "best_practices": {
+    "title": "Mejores Prácticas",
+    "items": [
+      "Crear el diálogo primero con actions=[]",
+      "Definir los handlers después de crear el diálogo",
+      "Agregar botones a dialog.actions después de definir handlers",
+      "Usar page.open(dialog) para abrir",
+      "Usar page.close(dialog) para cerrar",
+      "NO usar page.dialog = dialog",
+      "NO usar dialog.open = True/False"
+    ]
+  }
+}
+

@@ -1,0 +1,90 @@
+{
+  "overview": {
+    "title": "Iconos y Colores en Flet 0.28.3",
+    "description": "Guía de cómo usar iconos y colores en Flet 0.28.3",
+    "version": "0.28.3",
+    "important_note": "En Flet 0.28.3 NO existe ft.icons ni ft.colors. Usar strings directamente"
+  },
+  "icons": {
+    "title": "Iconos",
+    "description": "Cómo usar iconos en Flet 0.28.3",
+    "correct": "ft.Icon(\"settings\")\nft.IconButton(icon=\"refresh\")\nft.AppBar(leading=ft.Icon(\"menu\"))",
+    "incorrect": "ft.Icon(ft.icons.SETTINGS)\nft.IconButton(icon=ft.icons.REFRESH)\nft.AppBar(leading=ft.Icon(ft.icons.MENU))",
+    "notes": "Los iconos deben ser strings en snake_case. Buscar nombres en https://fonts.google.com/icons",
+    "common_icons": {
+      "settings": "settings",
+      "menu": "menu",
+      "refresh": "refresh",
+      "delete": "delete",
+      "add": "add",
+      "edit": "edit",
+      "save": "save",
+      "cancel": "cancel",
+      "folder": "folder",
+      "folder_open": "folder_open",
+      "description": "description",
+      "account_tree": "account_tree",
+      "computer": "computer",
+      "home": "home",
+      "info": "info",
+      "info_outline": "info_outline",
+      "warning": "warning",
+      "error": "error",
+      "check": "check",
+      "close": "close",
+      "expand_more": "expand_more",
+      "chevron_right": "chevron_right"
+    },
+    "conversion_table": {
+      "Material Design Name": "Flet 0.28.3 String",
+      "Settings": "settings",
+      "Info Outline": "info_outline",
+      "Satellite Alt": "satellite_alt",
+      "Add Circle": "add_circle",
+      "Attach File": "attach_file",
+      "Folder Open": "folder_open"
+    }
+  },
+  "colors": {
+    "title": "Colores",
+    "description": "Cómo usar colores en Flet 0.28.3",
+    "correct": "bgcolor=\"#2196F3\"\ncolor=\"#F44336\"\nborder=ft.border.all(1, \"#9E9E9E\")",
+    "incorrect": "bgcolor=ft.colors.BLUE_GREY_100\ncolor=ft.colors.RED\nborder=ft.border.all(1, ft.colors.GREY)",
+    "notes": "Los colores deben ser strings hexadecimales o nombres de color como strings",
+    "common_colors": {
+      "red": "#F44336",
+      "green": "#4CAF50",
+      "blue": "#2196F3",
+      "blue_dark": "#1976D2",
+      "orange": "#FF9800",
+      "grey": "#9E9E9E",
+      "grey_100": "#F5F5F5",
+      "blue_grey_100": "#ECEFF1",
+      "white": "#FFFFFF",
+      "black": "#000000"
+    },
+    "conversion_table": {
+      "Material Design": "Hexadecimal",
+      "ft.colors.RED": "#F44336",
+      "ft.colors.GREEN": "#4CAF50",
+      "ft.colors.BLUE": "#2196F3",
+      "ft.colors.BLUE_DARK": "#1976D2",
+      "ft.colors.ORANGE": "#FF9800",
+      "ft.colors.GREY": "#9E9E9E",
+      "ft.colors.GREY_100": "#F5F5F5",
+      "ft.colors.BLUE_GREY_100": "#ECEFF1",
+      "ft.colors.WHITE": "#FFFFFF",
+      "ft.colors.BLACK": "#000000"
+    }
+  },
+  "finding_icons": {
+    "title": "Cómo Encontrar Nombres de Iconos",
+    "steps": [
+      "1. Ir a https://fonts.google.com/icons",
+      "2. Buscar el icono deseado",
+      "3. Usar el nombre en snake_case (minúsculas con guiones bajos)",
+      "4. Ejemplo: 'Settings' → 'settings', 'Info Outline' → 'info_outline'"
+    ]
+  }
+}
+

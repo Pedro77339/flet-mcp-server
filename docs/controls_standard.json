@@ -1,0 +1,139 @@
+{
+  "AlertDialog": {
+    "name": "AlertDialog",
+    "description": "Diálogo modal para mostrar mensajes o formularios",
+    "version": "0.28.3",
+    "code": "dialog = ft.AlertDialog(\n    modal=True,\n    title=ft.Text(\"Título\"),\n    content=ft.Text(\"Contenido\"),\n    actions=[\n        ft.TextButton(\"Cancel\", on_click=lambda e: page.close(dialog)),\n        ft.ElevatedButton(\"OK\", on_click=lambda e: page.close(dialog))\n    ]\n)\npage.open(dialog)",
+    "notes": "En Flet 0.28.3 usar page.open(dialog) para abrir y page.close(dialog) para cerrar. NO usar page.dialog = dialog ni dialog.open = True",
+    "version_specific": "Método correcto: page.open(dialog). Método incorrecto: page.dialog = dialog; dialog.open = True"
+  },
+  "SnackBar": {
+    "name": "SnackBar",
+    "description": "Notificación temporal en la parte inferior de la pantalla",
+    "version": "0.28.3",
+    "code": "snackbar = ft.SnackBar(\n    content=ft.Text(\"Mensaje\"),\n    action=\"OK\",\n    bgcolor=\"#2196F3\",\n    duration=2000\n)\npage.overlay.append(snackbar)\nsnackbar.open = True\npage.update()",
+    "notes": "Debe agregarse a page.overlay antes de establecer open = True",
+    "version_specific": "Usar page.overlay.append(snackbar) antes de snackbar.open = True"
+  },
+  "Icon": {
+    "name": "Icon",
+    "description": "Icono de Material Design",
+    "version": "0.28.3",
+    "code": "ft.Icon(\"computer\", color=\"#2196F3\", size=24)",
+    "notes": "NO usar ft.icons.COMPUTER. Usar strings directamente como \"computer\"",
+    "version_specific": "En Flet 0.28.3 NO existe ft.icons. Usar strings directamente: \"computer\", \"settings\", \"folder\", etc."
+  },
+  "IconButton": {
+    "name": "IconButton",
+    "description": "Botón con icono",
+    "version": "0.28.3",
+    "code": "ft.IconButton(\n    icon=\"refresh\",\n    icon_color=\"#2196F3\",\n    on_click=callback\n)",
+    "notes": "Usar strings para iconos, no ft.icons.*",
+    "version_specific": "Icono como string: \"refresh\", \"settings\", \"delete\", etc."
+  },
+  "TextField": {
+    "name": "TextField",
+    "description": "Campo de texto editable",
+    "version": "0.28.3",
+    "code": "ft.TextField(\n    label=\"Nombre\",\n    width=300,\n    value=\"\"\n)",
+    "notes": "Estándar de Flet, funciona igual en todas las versiones",
+    "version_specific": ""
+  },
+  "ElevatedButton": {
+    "name": "ElevatedButton",
+    "description": "Botón elevado con sombra",
+    "version": "0.28.3",
+    "code": "ft.ElevatedButton(\n    \"Click me\",\n    on_click=callback,\n    bgcolor=\"#2196F3\"\n)",
+    "notes": "Colores como strings hexadecimales, no ft.colors.*",
+    "version_specific": "bgcolor=\"#2196F3\" en lugar de bgcolor=ft.colors.BLUE"
+  },
+  "TextButton": {
+    "name": "TextButton",
+    "description": "Botón de texto sin fondo",
+    "version": "0.28.3",
+    "code": "ft.TextButton(\n    \"Cancel\",\n    on_click=callback\n)",
+    "notes": "Estándar de Flet",
+    "version_specific": ""
+  },
+  "Container": {
+    "name": "Container",
+    "description": "Contenedor genérico con propiedades de estilo",
+    "version": "0.28.3",
+    "code": "ft.Container(\n    content=ft.Text(\"Contenido\"),\n    bgcolor=\"#F5F5F5\",\n    padding=10,\n    border_radius=5,\n    on_click=callback\n)",
+    "notes": "Puede tener on_click directamente",
+    "version_specific": "Colores como strings: bgcolor=\"#F5F5F5\""
+  },
+  "Column": {
+    "name": "Column",
+    "description": "Contenedor vertical",
+    "version": "0.28.3",
+    "code": "ft.Column(\n    controls=[...],\n    scroll=ft.ScrollMode.ADAPTIVE,\n    spacing=10\n)",
+    "notes": "scroll puede ser ft.ScrollMode.ADAPTIVE, ft.ScrollMode.AUTO, ft.ScrollMode.HIDDEN o True",
+    "version_specific": "Usar ft.ScrollMode.ADAPTIVE para scroll automático"
+  },
+  "Row": {
+    "name": "Row",
+    "description": "Contenedor horizontal",
+    "version": "0.28.3",
+    "code": "ft.Row(\n    controls=[...],\n    alignment=ft.MainAxisAlignment.CENTER\n)",
+    "notes": "Estándar de Flet",
+    "version_specific": ""
+  },
+  "ListTile": {
+    "name": "ListTile",
+    "description": "Elemento de lista con leading, title y trailing",
+    "version": "0.28.3",
+    "code": "ft.ListTile(\n    leading=ft.Icon(\"folder\"),\n    title=ft.Text(\"Título\"),\n    trailing=ft.IconButton(\"more_vert\"),\n    on_click=callback\n)",
+    "notes": "Útil para listas y árboles",
+    "version_specific": ""
+  },
+  "Text": {
+    "name": "Text",
+    "description": "Texto estático",
+    "version": "0.28.3",
+    "code": "ft.Text(\n    \"Texto\",\n    size=14,\n    weight=ft.FontWeight.BOLD,\n    color=\"#000000\"\n)",
+    "notes": "Colores como strings",
+    "version_specific": "color=\"#000000\" en lugar de color=ft.colors.BLACK"
+  },
+  "Image": {
+    "name": "Image",
+    "description": "Imagen desde URL o base64",
+    "version": "0.28.3",
+    "code": "ft.Image(\n    src=\"https://example.com/image.jpg\",\n    width=100,\n    height=75,\n    fit=ft.ImageFit.CONTAIN\n)\n\n# O desde base64\nft.Image(\n    src_base64=base64_string,\n    width=100,\n    height=75\n)",
+    "notes": "Soporta src (URL) y src_base64 (string base64)",
+    "version_specific": ""
+  },
+  "Card": {
+    "name": "Card",
+    "description": "Tarjeta con elevación",
+    "version": "0.28.3",
+    "code": "ft.Card(\n    content=ft.Container(\n        content=ft.Text(\"Contenido\"),\n        padding=10,\n        on_click=callback\n    )\n)",
+    "notes": "Card NO tiene on_click directo. Usar Container dentro con on_click",
+    "version_specific": "Card no soporta on_click directamente, usar Container interno"
+  },
+  "Tabs": {
+    "name": "Tabs",
+    "description": "Pestañas para organizar contenido",
+    "version": "0.28.3",
+    "code": "ft.Tabs(\n    selected_index=0,\n    on_change=on_tab_change,\n    tabs=[\n        ft.Tab(text=\"Tab 1\", icon=\"home\"),\n        ft.Tab(text=\"Tab 2\", icon=\"settings\")\n    ]\n)",
+    "notes": "Iconos como strings",
+    "version_specific": "icon=\"home\" en lugar de icon=ft.icons.HOME"
+  },
+  "Divider": {
+    "name": "Divider",
+    "description": "Línea divisoria",
+    "version": "0.28.3",
+    "code": "ft.Divider()",
+    "notes": "Estándar de Flet",
+    "version_specific": ""
+  },
+  "AppBar": {
+    "name": "AppBar",
+    "description": "Barra de aplicación superior",
+    "version": "0.28.3",
+    "code": "ft.AppBar(\n    leading=ft.Icon(\"menu\"),\n    title=ft.Text(\"Título\"),\n    bgcolor=\"#1976D2\",\n    actions=[\n        ft.IconButton(\"settings\", icon_color=\"#FFFFFF\")\n    ]\n)",
+    "notes": "Colores e iconos como strings",
+    "version_specific": "bgcolor=\"#1976D2\", icon=\"menu\" (no ft.colors ni ft.icons)"
+  }
+}
+

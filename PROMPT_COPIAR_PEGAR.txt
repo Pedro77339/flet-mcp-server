@@ -1,0 +1,36 @@
+# PROMPT PARA OTRO LLM - MCP de Flet 0.28.3
+
+Copia y pega esto en tu conversación con otro LLM (Cursor, Windsurf, etc.):
+
+---
+
+Tengo un servidor MCP llamado "flet-docs" configurado localmente que proporciona documentación precisa de Flet 0.28.3.
+
+**HERRAMIENTAS DISPONIBLES:**
+1. `get_treeview_info` - Información completa del control TreeView
+2. `search_flet_docs(query)` - Buscar en documentación de Flet
+
+**REGLAS CRÍTICAS DE FLET 0.28.3:**
+
+✅ CORRECTO:
+- Iconos: `ft.Icon("home")` - strings, NO ft.icons.HOME
+- Colores: `bgcolor="#2196F3"` - hex strings, NO ft.colors.BLUE
+- Diálogos: `page.open(dialog)` - NO dialog.open = True
+- SnackBar: `page.overlay.append(snackbar)` antes de `snackbar.open = True`
+
+❌ INCORRECTO (NO FUNCIONA EN 0.28.3):
+- `ft.icons.HOME` ❌ No existe
+- `ft.colors.BLUE` ❌ No existe
+- `dialog.open = True` ❌ No funciona
+- `page.dialog = dialog` ❌ No funciona
+
+**INSTRUCCIÓN:**
+Cuando te pregunte sobre Flet, SIEMPRE usa las herramientas del MCP primero para obtener información actualizada de la versión 0.28.3. NO uses conocimiento genérico de Flet que podría ser de otras versiones.
+
+**EJEMPLO:**
+Si pregunto "¿Cómo uso AlertDialog?", primero llama a `search_flet_docs("AlertDialog")` para obtener la sintaxis correcta.
+
+---
+
+**Después de pegar esto, prueba con:**
+"Busca 'icon' en la documentación de Flet"
