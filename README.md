@@ -1,282 +1,231 @@
 # 📚 Flet 0.28.3 MCP Server
 
-Servidor MCP (Model Context Protocol) que proporciona documentación precisa y actualizada de Flet 0.28.3 para LLMs.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D16-green)](https://nodejs.org/)
+[![MCP](https://img.shields.io/badge/MCP-Compatible-blue)](https://modelcontextprotocol.io/)
+
+> Model Context Protocol server providing accurate, version-specific documentation for Flet 0.28.3
+
+## 🎯 Why This MCP?
+
+LLMs often provide **incorrect syntax** for Flet 0.28.3:
+- ❌ `ft.icons.HOME` (doesn't exist in 0.28.3)
+- ❌ `ft.colors.BLUE` (doesn't exist in 0.28.3)
+- ❌ `dialog.open = True` (doesn't work in 0.28.3)
+
+This MCP provides **correct, version-specific documentation**:
+- ✅ Icons as strings: `"home"`, `"settings"`
+- ✅ Colors as hex: `"#2196F3"`, `"#4CAF50"`
+- ✅ Correct dialog syntax: `page.open(dialog)`
 
 ---
 
-## 🎯 ¿Qué es esto?
+## 🚀 Quick Start
 
-Un servidor MCP local que permite a **cualquier LLM compatible** (Claude, Cursor, Windsurf, etc.) acceder a documentación precisa de Flet 0.28.3, evitando errores comunes de versiones incorrectas.
+### 1. Install
 
-### Problema que resuelve:
-- ❌ LLMs usan sintaxis incorrecta de versiones antiguas de Flet
-- ❌ `ft.icons.HOME` no existe en 0.28.3
-- ❌ `ft.colors.BLUE` no existe en 0.28.3
-- ❌ `dialog.open = True` no funciona en 0.28.3
-
-### Solución:
-- ✅ Documentación específica de Flet 0.28.3
-- ✅ Sintaxis correcta con strings: `"home"`, `"#2196F3"`
-- ✅ Métodos correctos: `page.open(dialog)`
-
----
-
-## 🚀 Instalación Rápida
-
-### 1. Clonar o descargar este repositorio
 ```bash
-cd C:\python\mcp\mcp_flet_0.28.3
-```
-
-### 2. Instalar dependencias
-```bash
+git clone https://github.com/Pedro77339/flet-mcp-server.git
+cd flet-mcp-server
 npm install
 ```
 
-### 3. Configurar tu cliente MCP
+### 2. Configure Your MCP Client
 
-**Claude Desktop:**
+**Claude Desktop** (`%APPDATA%\Claude\claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
     "flet-docs": {
-      "command": "C:\\Program Files\\nodejs\\node.exe",
-      "args": ["C:\\python\\mcp\\mcp_flet_0.28.3\\index.js"]
+      "command": "node",
+      "args": ["/absolute/path/to/flet-mcp-server/index.js"]
     }
   }
 }
 ```
 
-Ver [CONFIGURACION_CLIENTES.md](CONFIGURACION_CLIENTES.md) para otros clientes.
+**Cursor/Windsurf/VS Code** (see [CONFIGURACION_CLIENTES.md](CONFIGURACION_CLIENTES.md))
 
-### 4. Reiniciar el cliente
+### 3. Restart Your Client
 
----
+### 4. Use with LLM
 
-## 🛠️ Herramientas Disponibles
-
-### `get_treeview_info`
-Obtiene información completa del control TreeView personalizado.
-
-**Uso:**
-```
-"Dame información sobre TreeView"
-```
-
-### `search_flet_docs(query)`
-Busca en la documentación de Flet 0.28.3.
-
-**Uso:**
-```
-"Busca 'AlertDialog' en Flet"
-"¿Qué controles hay para iconos?"
-```
+Copy the prompt from [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt) and paste it into your LLM conversation.
 
 ---
 
-## 📖 Controles Documentados
+## 🛠️ Tools Available
 
-
-### Controles Estándar (17)
-- AlertDialog, SnackBar, Icon, IconButton
-- TextField, ElevatedButton, TextButton
-- Container, Column, Row, ListTile
-- Text, Image, Card, Tabs, Divider, AppBar
-
-### Controles Personalizados (3)
-- TreeView (árbol jerárquico)
-- TreeViewItem (items del árbol)
-- IconConfig (configuración de iconos)
+| Tool | Description | Example |
+|------|-------------|---------|
+| `get_treeview_info` | Complete TreeView documentation | "Show TreeView info" |
+| `search_flet_docs(query)` | Search Flet 0.28.3 docs | "Search for 'AlertDialog'" |
 
 ---
 
-## ⚠️ Reglas Críticas de Flet 0.28.3
+## 📖 Documented Controls
 
-### ✅ Sintaxis Correcta
+### Standard Controls (17)
+AlertDialog, SnackBar, Icon, IconButton, TextField, ElevatedButton, TextButton, Container, Column, Row, ListTile, Text, Image, Card, Tabs, Divider, AppBar
+
+### Custom Controls (3)
+TreeView, TreeViewItem, IconConfig
+
+---
+
+## ⚠️ Critical Flet 0.28.3 Rules
+
+### ✅ Correct Syntax
 
 ```python
-# Iconos como strings
+# Icons as strings
 ft.Icon("home", color="#2196F3")
 ft.IconButton(icon="settings")
 
-# Colores como hex strings
+# Colors as hex strings
 ft.Container(bgcolor="#4CAF50")
-ft.Text("Hola", color="#FF0000")
 
-# Diálogos con page.open()
-dialog = ft.AlertDialog(
-    title=ft.Text("Título"),
-    content=ft.Text("Contenido")
-)
-page.open(dialog)  # ✅ Correcto
+# Dialogs with page.open()
+dialog = ft.AlertDialog(title=ft.Text("Title"))
+page.open(dialog)  # ✅ Correct
 
-# SnackBar con overlay
-snackbar = ft.SnackBar(content=ft.Text("Mensaje"))
+# SnackBar with overlay
+snackbar = ft.SnackBar(content=ft.Text("Message"))
 page.overlay.append(snackbar)
 snackbar.open = True
 page.update()
 ```
 
-### ❌ Sintaxis Incorrecta (NO FUNCIONA)
+### ❌ Incorrect Syntax
 
 ```python
-# NO usar ft.icons
-ft.Icon(ft.icons.HOME)  # ❌ No existe en 0.28.3
-
-# NO usar ft.colors
-ft.Container(bgcolor=ft.colors.GREEN)  # ❌ No existe
-
-# NO usar dialog.open
-dialog.open = True  # ❌ No funciona
-page.dialog = dialog  # ❌ No funciona
+ft.Icon(ft.icons.HOME)        # ❌ Doesn't exist
+ft.Container(bgcolor=ft.colors.BLUE)  # ❌ Doesn't exist
+dialog.open = True            # ❌ Doesn't work
 ```
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
-mcp_flet_0.28.3/
-├── index.js                      # Servidor MCP principal
-├── package.json                  # Dependencias Node.js
-├── README.md                     # Este archivo
-├── GUIA_PARA_LLMS.md            # Guía completa para LLMs
-├── PROMPT_COPIAR_PEGAR.txt      # Prompt listo para copiar
-├── CONFIGURACION_CLIENTES.md    # Configs por cliente
-└── docs/                         # Documentación JSON
-    ├── controls_standard.json    # Controles estándar
-    ├── controls_custom.json      # TreeView y custom
-    ├── examples.json             # Ejemplos de código
-    └── icons_colors.json         # Referencias
+flet-mcp-server/
+├── index.js                      # MCP server
+├── package.json                  # Dependencies
+├── README.md                     # This file
+├── LICENSE                       # MIT License
+├── PROMPT_COPIAR_PEGAR.txt      # Ready-to-use prompt
+├── GUIA_PARA_LLMS.md            # Complete LLM guide
+├── CONFIGURACION_CLIENTES.md    # Client configs
+├── QUE_COMPARTIR.md             # Sharing guide
+└── docs/                         # JSON documentation
+    ├── controls_standard.json
+    ├── controls_custom.json
+    ├── examples.json
+    └── icons_colors.json
 ```
 
 ---
 
-## 🎯 Uso con Diferentes LLMs
+## 🎯 Usage with Different LLMs
 
-### Claude Desktop (Ya configurado)
-```
-"Busca 'TextField' en la documentación de Flet"
-```
+### Claude Desktop
+Already working! Just use it.
 
 ### Cursor
-1. Configurar en `~/.cursor/mcp.json`
-2. Recargar ventana
-3. Usar en el chat de Cursor
+1. Configure in `~/.cursor/mcp.json`
+2. Reload window
+3. Paste prompt from [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt)
 
 ### Windsurf
-1. Configurar en `~/.codeium/windsurf/mcp_config.json`
-2. Reiniciar Windsurf
-3. Usar en Cascade
+1. Configure in `~/.codeium/windsurf/mcp_config.json`
+2. Restart Windsurf
+3. Paste prompt in Cascade
 
-Ver [CONFIGURACION_CLIENTES.md](CONFIGURACION_CLIENTES.md) para más detalles.
-
----
-
-## 📋 Prompt para Otro LLM
-
-Copia el contenido de [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt) y pégalo al inicio de tu conversación con cualquier LLM que tenga el MCP configurado.
-
-**Contenido del prompt:**
-```
-Tengo un servidor MCP llamado "flet-docs" que proporciona
-documentación de Flet 0.28.3. SIEMPRE usa las herramientas
-del MCP para consultas sobre Flet...
-```
+See [CONFIGURACION_CLIENTES.md](CONFIGURACION_CLIENTES.md) for details.
 
 ---
 
-## 🔍 Verificar Funcionamiento
+## ✅ Verify Installation
 
-### Prueba 1: TreeView
+After setup, ask your LLM:
 ```
-"Dame información sobre TreeView"
+"Search for 'icon' in Flet documentation"
 ```
-Debe retornar documentación completa con código de ejemplo.
 
-### Prueba 2: Búsqueda
-```
-"Busca 'icon' en la documentación"
-```
-Debe encontrar Icon, IconButton, IconConfig.
+**Expected response:**
+- Icon: Material Design icon
+- IconButton: Button with icon
+- IconConfig: Icon configuration for TreeView
 
-### Prueba 3: AlertDialog
-```
-"¿Cómo uso AlertDialog en Flet 0.28.3?"
-```
-Debe responder con `page.open(dialog)`, NO `dialog.open = True`.
+If correct, MCP is working! ✅
 
 ---
 
-## 🐛 Solución de Problemas
+## 🐛 Troubleshooting
 
-### El servidor no inicia
+### Server doesn't start
 ```bash
-# Verificar Node.js
+# Check Node.js
 node --version
 
-# Reinstalar dependencias
-cd C:\python\mcp\mcp_flet_0.28.3
+# Reinstall dependencies
 npm install
 ```
 
-### "Tool not found" en el LLM
-1. Verifica la configuración JSON
-2. Reinicia el cliente completamente
-3. Revisa los logs del cliente
+### "Tool not found" in LLM
+1. Verify JSON configuration
+2. Restart client completely
+3. Check client logs
 
-### Respuestas incorrectas
-Verifica que el LLM esté usando las herramientas del MCP.
-Pega el prompt de [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt).
-
----
-
-## 📊 Estadísticas
-
-- **Herramientas:** 2
-- **Recursos:** 2  
-- **Controles documentados:** 20+
-- **Ejemplos de código:** 20+
-- **Tamaño:** ~50KB de documentación JSON
+### Incorrect responses
+Make sure LLM is using MCP tools. Paste prompt from [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt).
 
 ---
 
-## 🚀 Próximas Mejoras
+## 📊 Stats
 
-- [ ] Agregar más controles de Flet
-- [ ] Ejemplos interactivos con código ejecutable
-- [ ] Documentación de eventos y callbacks
-- [ ] Herramienta para validar código Flet
-- [ ] Soporte para otras versiones de Flet
-
----
-
-## 📝 Licencia
-
-MIT License - Uso libre para proyectos personales y comerciales.
+- **Tools:** 2
+- **Resources:** 2  
+- **Documented Controls:** 20+
+- **Code Examples:** 20+
+- **Size:** ~50KB JSON docs
 
 ---
 
-## 👥 Contribuir
+## 🤝 Contributing
 
-¿Encontraste un error en la documentación?  
-¿Quieres agregar más controles?
+Found an error in the documentation? Want to add more controls?
 
-1. Edita los archivos JSON en `docs/`
-2. Prueba con `node index.js`
-3. Comparte tus cambios
-
----
-
-## 📞 Soporte
-
-**Archivos de ayuda:**
-- [GUIA_PARA_LLMS.md](GUIA_PARA_LLMS.md) - Guía completa
-- [CONFIGURACION_CLIENTES.md](CONFIGURACION_CLIENTES.md) - Configs
-- [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt) - Prompt listo
+1. Edit JSON files in `docs/`
+2. Test with `node index.js`
+3. Submit a PR
 
 ---
 
-**Creado:** Noviembre 2025  
-**Versión:** 1.0.0  
+## 📝 License
+
+[MIT License](LICENSE) - Free for personal and commercial use.
+
+---
+
+## 🔗 Links
+
+- **Repository:** https://github.com/Pedro77339/flet-mcp-server
+- **MCP Protocol:** https://modelcontextprotocol.io/
+- **Flet Framework:** https://flet.dev/
+
+---
+
+## 📞 Support
+
+**Documentation:**
+- [GUIA_PARA_LLMS.md](GUIA_PARA_LLMS.md) - Complete guide
+- [CONFIGURACION_CLIENTES.md](CONFIGURACION_CLIENTES.md) - Client setup
+- [PROMPT_COPIAR_PEGAR.txt](PROMPT_COPIAR_PEGAR.txt) - Ready prompt
+
+---
+
+**Created:** November 2025  
+**Version:** 1.0.0  
 **Flet:** 0.28.3
