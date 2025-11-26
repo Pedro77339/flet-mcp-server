@@ -45,6 +45,124 @@
     "code": "from ui.treeview import IconConfig\n\nconfig = IconConfig(\n    icon_collapsed=\"folder\",      # Icono cuando está colapsado\n    icon_expanded=\"folder_open\",  # Icono cuando está expandido\n    icon_leaf=\"description\",      # Icono cuando no tiene hijos\n    icon_color=\"#2196F3\",         # Color cuando tiene hijos\n    icon_color_leaf=\"#666666\"     # Color cuando no tiene hijos\n)\n\n# Usar en TreeView\nicon_configs = {\n    \"domain\": config\n}\ntreeview = TreeView(page, icon_configs=icon_configs)",
     "notes": "Permite personalizar iconos y colores por tipo de elemento",
     "version_specific": "Todos los iconos deben ser strings (no ft.icons.*)"
+  },
+  "VideoImage": {
+    "name": "VideoImage",
+    "description": "Control de imagen optimizado para mostrar frames de video con dos métodos: simple (sin compresión) y comprimido (JPEG)",
+    "version": "1.0",
+    "code": "from ui.videoplayer import VideoImage\nimport base64\nimport cv2\n\n# Crear VideoImage\nvideo_image = VideoImage(\n    page,\n    width=640,\n    height=480,\n    max_buffer_frames=5,\n    auto_cleanup=True\n)\n\n# Método 1: Actualización simple (sin compresión)\n# Más rápido pero usa más memoria\nframe_base64 = base64.b64encode(open(\"frame.jpg\", \"rb\").read()).decode()\nvideo_image.update_frame_simple(frame_base64)\n\n# Método 2: Actualización con compresión (recomendado)\n# Usa menos memoria pero requiere PIL o OpenCV\nframe = cv2.imread(\"frame.jpg\")\nvideo_image.update_frame_compressed(frame, quality=80)\n\n# Obtener widget para mostrar\nwidget = video_image.get_widget()\npage.add(widget)\n\n# Limpiar memoria cuando termine\nvideo_image.cleanup()",
+    "notes": "Control ligero para mostrar frames de video. Ofrece dos métodos: simple (más rápido) y comprimido (menos memoria). SIEMPRE llamar cleanup() al terminar.",
+    "version_specific": "Diseñado para Flet 0.28.3. Usa ft.Image con src_base64 internamente. La compresión requiere PIL o OpenCV (opcional).",
+    "methods": {
+      "update_frame_simple": "Actualizar frame SIN compresión (más rápido, más memoria). Recibe frame_base64 (string)",
+      "update_frame_compressed": "Actualizar frame CON compresión JPEG (menos memoria, más CPU). Recibe numpy array o PIL Image",
+      "get_widget": "Obtener widget ft.Image para agregar a la página",
+      "clear_buffer": "Limpiar buffer de frames manualmente",
+      "cleanup": "Liberar TODA la memoria y recursos (CRÍTICO)",
+      "get_stats": "Obtener estadísticas de uso (frames actualizados, dropped, limpiezas)"
+    },
+    "best_practices": {
+      "memory_management": [
+        "SIEMPRE llamar cleanup() al terminar de usar el control",
+        "Usar update_frame_compressed() para streaming continuo (ahorra memoria)",
+        "Usar update_frame_simple() solo para frames ocasionales",
+        "Configurar max_buffer_frames según necesidad (5-10 es suficiente)",
+        "Habilitar auto_cleanup=True para limpieza automática"
+      ],
+      "performance": {
+        "simple_method": "Más rápido, ideal para frames pre-comprimidos o ocasionales",
+        "compressed_method": "Mejor para streaming continuo, reduce uso de memoria en ~70%",
+        "quality_recommendation": "Usar quality=70-85 para balance entre tamaño y calidad",
+        "dependencies": "Compresión requiere: pip install pillow opencv-python (opcional)"
+      }
+    }
+  },
+  "VideoPlayer": {
+    "name": "VideoPlayer",
+    "description": "Control completo de video con reproducción, streaming y gestión avanzada de memoria",
+    "version": "1.0",
+    "code": "from ui.videoplayer import VideoPlayer\nimport cv2\n\n# Crear VideoPlayer\nvideo_player = VideoPlayer(\n    page,\n    width=640,\n    height=480,\n    autoplay=False,\n    on_loaded=lambda: print(\"Video cargado\"),\n    on_error=lambda error: print(f\"Error: {error}\"),\n    max_buffer_frames=30\n)\n\n# Cargar video desde URL o archivo local\nvideo_player.load_video(\"C:/videos/sample.mp4\")\n\n# O actualizar frame individual (para streaming)\nframe = cv2.imread(\"frame.jpg\")\nvideo_player.update_frame(video_player.encode_frame(frame))\n\n# Controles de reproducción\nvideo_player.play()\nvideo_player.pause()\nvideo_player.resume()\nvideo_player.stop()\nvideo_player.seek(30)  # Ir a segundo 30\n\n# Limpiar memoria (IMPORTANTE)\nvideo_player.cleanup()",
+    "notes": "Control completo optimizado para streaming de video y procesamiento de frames en tiempo real. SIEMPRE llamar cleanup() cuando termine de usar el video.",
+    "version_specific": "Diseñado para Flet 0.28.3. Usa VideoImage internamente con Image y src_base64 para máxima compatibilidad",
+    "best_practices": {
+      "memory_management": [
+        "SIEMPRE llamar cleanup() al terminar de usar el video",
+        "Usar max_buffer_frames para limitar memoria (recomendado: 30-60 frames)",
+        "Limpiar frames antiguos con clear_buffer() cada 100-200 frames en streaming",
+        "Usar compresión JPEG para frames (quality=70-85 es óptimo)",
+        "Liberar recursos con del video_player cuando ya no se necesite"
+      ],
+      "frame_update": [
+        "Para streaming: actualizar a máximo 30 FPS (cada 33ms)",
+        "Redimensionar frames antes de enviar (max 1280x720 recomendado)",
+        "Usar threading para no bloquear UI durante procesamiento",
+        "Batch updates: agrupar varios frames si es posible",
+        "Verificar que el frame anterior se haya renderizado antes de enviar el siguiente"
+      ],
+      "performance": [
+        "Usar resoluciones apropiadas (640x480 para preview, 1280x720 para HD)",
+        "Comprimir frames con OpenCV: cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 80])",
+        "Evitar conversiones innecesarias de formato",
+        "Usar numpy arrays directamente con OpenCV",
+        "Implementar frame skipping si el sistema está sobrecargado"
+      ]
+    },
+    "methods": {
+      "load_video": "Cargar video desde URL o archivo local (requiere OpenCV)",
+      "play": "Iniciar reproducción",
+      "pause": "Pausar reproducción",
+      "resume": "Reanudar reproducción pausada",
+      "stop": "Detener reproducción y volver al inicio",
+      "seek": "Ir a posición específica en segundos",
+      "update_frame": "Actualizar frame individual (para streaming). Recibe frame_base64",
+      "encode_frame": "Convertir numpy array o PIL Image a base64 JPEG",
+      "clear_buffer": "Limpiar buffer de frames antiguos",
+      "cleanup": "Liberar TODA la memoria y recursos (CRÍTICO)",
+      "set_volume": "Establecer volumen (0.0 a 1.0)",
+      "get_current_time": "Obtener tiempo actual en segundos",
+      "get_duration": "Obtener duración total del video",
+      "get_widget": "Obtener widget ft.Image para agregar a la página"
+    },
+    "callbacks": {
+      "on_loaded": "Se ejecuta cuando el video termina de cargar",
+      "on_play": "Se ejecuta cuando inicia la reproducción",
+      "on_pause": "Se ejecuta cuando se pausa",
+      "on_ended": "Se ejecuta cuando el video termina",
+      "on_error": "Se ejecuta cuando hay un error (recibe mensaje)",
+      "on_time_update": "Se ejecuta cada frame (recibe tiempo actual)"
+    }
+  },
+  "VideoStreamHandler": {
+    "name": "VideoStreamHandler",
+    "description": "Manejador optimizado para streaming de video en tiempo real",
+    "version": "1.0",
+    "code": "from ui.videoplayer import VideoPlayer, VideoStreamHandler\nimport cv2\nimport threading\nimport time\n\n# Crear handler de streaming\nstream_handler = VideoStreamHandler(\n    video_player=video_player,\n    fps=30,  # Frames por segundo objetivo\n    buffer_size=30,  # Tamaño del buffer circular\n    auto_cleanup=True  # Limpieza automática de memoria\n)\n\n# Ejemplo: Streaming desde webcam\ndef stream_from_webcam():\n    cap = cv2.VideoCapture(0)\n    \n    try:\n        while stream_handler.is_active:\n            ret, frame = cap.read()\n            if not ret:\n                break\n            \n            # Redimensionar para optimizar\n            frame = cv2.resize(frame, (640, 480))\n            \n            # Enviar frame (maneja automáticamente el timing)\n            stream_handler.send_frame(frame)\n            \n            # El handler se encarga del timing y limpieza\n    finally:\n        cap.release()\n        stream_handler.stop()\n\n# Iniciar en thread separado\nthread = threading.Thread(target=stream_from_webcam)\nthread.daemon = True\nthread.start()\n\n# Detener streaming\nstream_handler.stop()\nstream_handler.cleanup()",
+    "notes": "Maneja automáticamente timing, buffering y limpieza de memoria para streaming continuo",
+    "version_specific": "Optimizado para Flet 0.28.3 con gestión automática de recursos",
+    "best_practices": {
+      "streaming": [
+        "Usar threading.Thread con daemon=True para no bloquear el cierre",
+        "Implementar try-finally para asegurar limpieza de recursos",
+        "Monitorear is_active para detener el streaming correctamente",
+        "Usar buffer_size=30 para streaming en tiempo real",
+        "Redimensionar frames ANTES de enviar al handler"
+      ],
+      "memory": [
+        "auto_cleanup=True habilita limpieza automática cada 100 frames",
+        "El handler mantiene solo los últimos buffer_size frames",
+        "Frames antiguos se eliminan automáticamente",
+        "SIEMPRE llamar stop() y cleanup() al finalizar",
+        "No mantener referencias a frames después de send_frame()"
+      ]
+    },
+    "methods": {
+      "send_frame": "Enviar frame al video player (maneja timing automáticamente)",
+      "start": "Iniciar el handler de streaming",
+      "stop": "Detener el streaming de forma segura",
+      "cleanup": "Liberar todos los recursos",
+      "set_fps": "Cambiar FPS objetivo en tiempo real",
+      "get_stats": "Obtener estadísticas (frames enviados, dropped, memoria usada)"
+    }
   }
 }
 

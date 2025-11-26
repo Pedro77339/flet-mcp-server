@@ -1,2 +1,8 @@
 mcp>=0.1.0
+flet>=0.28.3
+
+# Dependencias opcionales para VideoImage y VideoPlayer
+# Para compresión de frames (recomendado):
+# pillow>=10.0.0
+# opencv-python>=4.8.0
 
